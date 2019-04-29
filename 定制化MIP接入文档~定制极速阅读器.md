@@ -6,6 +6,7 @@
 2. 每个页面引用通用阅读器组件标签，配置阅读器通用文案及小说目录。每个页面配置内容相同
 3. 在每个页面头部配置json-ld（mipShellConfig），描述页面的状态。每个页面配置不同。
 4. 使用小说阅读器扩展方法
+5. 增加定制化组件
 
 ## 零、创建合法MIP2页面
 1. 参照[官网入门文档](https://www.mipengine.org/doc/00-mip-101.html)创建MIP页面，或直接复制[Demo](https://www.mipengine.org/doc/01-mip-demo.html)加以修改。
@@ -13,15 +14,15 @@
 2. 使用[MIP校验工具](https://www.mipengine.org/validator/preview)确认代码符合MIP规范。
 
 3. 由于MIP阅读器是基于MIP2提供的解决方案，需要将页面mip.js、mip.css升级为v2版本：
-	```html
-	// css地址修改为v2
-	https://c.mipcdn.com/static/v1/mip.css //-> MIP1.0 不能配合阅读器使用
-	https://c.mipcdn.com/static/v2/mip.css //-> MIP2.0 使用这个
+```
+// css地址修改为v2
+https://c.mipcdn.com/static/v1/mip.css //-> MIP1.0 不能配合阅读器使用
+https://c.mipcdn.com/static/v2/mip.css //-> MIP2.0 使用这个
 	
-	// javascript地址修改为v2
-	https://c.mipcdn.com/static/v1/mip.js //-> MIP1.0 不能配合阅读器使用
-	https://c.mipcdn.com/static/v2/mip.js //-> MIP2.0 使用这个
-	```
+// javascript地址修改为v2
+https://c.mipcdn.com/static/v1/mip.js //-> MIP1.0 不能配合阅读器使用
+https://c.mipcdn.com/static/v2/mip.js //-> MIP2.0 使用这个
+```
 
 ## 一、 引用阅读器依赖脚本
 在合法MIP页面中引用阅读器脚本：
@@ -32,10 +33,14 @@
 <script src="https://c.mipcdn.com/static/v2/mip.js"></script>
 <!-- 引入极速阅读器脚本 -->
 <script src="https://c.mipcdn.com/static/v2/mip-shell-xiaoshuo/mip-shell-xiaoshuo.js"></script>
+
+<!-- 另外需要增加定制化相关组件的引用链接 -->
+<script src="https://c.mipcdn.com/static/v2/mip-mustache/mip-mustache.js"></script>
+<script src="https://c.mipcdn.com/static/v2/mip-custom/mip-custom.js"></script>
 ```
 
 这个脚本会在页面中创建用户体验友好的阅读器，包括侧边目录，底边设置栏，接管页面变色、字体大小调整等功能。
-![图片](http://agroup-bos.su.bcebos.com/bc0c5360182b7b8c02b6d721c8cd6fff52504149)
+![图片](http://agroup-bos.su.bcebos.com/bc0c5360182b7b8c02b6d721c8cd6fff52504149?time=1)
 
 ## 二、每个页面引用通用阅读器组件标签，配置阅读器通用文案及小说目录
 ### 1. 引用阅读器组件标签
@@ -47,7 +52,7 @@
 ```
 ### 2. 增加通用配置
 小说阅读器接管了侧边目录，底边设置栏，接管页面模式切换、字体大小调整等功能。需要配置侧边目录具体列表，按钮文案等。
-![图片](http://agroup-bos.su.bcebos.com/bc0c5360182b7b8c02b6d721c8cd6fff52504149)
+![图片](http://agroup-bos.su.bcebos.com/bc0c5360182b7b8c02b6d721c8cd6fff52504149?time=2)
 
 以下配置项带有注释，不符合json规范，不能直接使用。所有带有`TODO`的配置需要重点关注和修改。可直接复制使用的示例见本页 **3. 完整配置示例**
 ```html
@@ -272,6 +277,20 @@
 <!-- mip-link replace 两个参数用于声明跳转方法，必选 -->
 <a href="./mipx-xiaoshuo-1-1.html" mip-link replace>上一页</a>
 <a href="./mipx-xiaoshuo-1-3.html" mip-link replace>下一页</a>
+```
+
+## 五、增加定制化组件
+
+在页面中引入 mip-custom 标签，如下示例，需要填写 accid 和 title 参数，前者目前在小说环境下不做限制，可随意填写，title 一般为小说标题，此组件的具体说明可参考[文档](https://github.com/mipengine/mip2-extensions/blob/master/components/mip-custom/README.md)
+```html
+<mip-custom>
+    <script type="application/json">
+        {
+            "accid": "e2217bab684fbb898dccf04b",
+            "title": "%E8%BF%99%E9%87%8C%E6%98%AF%E6%A0%87%E9%A2%98"
+        }
+    </script>
+</mip-custom>
 ```
 
 ## 注意：  
