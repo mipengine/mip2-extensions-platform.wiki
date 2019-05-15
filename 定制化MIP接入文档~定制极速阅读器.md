@@ -281,12 +281,12 @@ https://c.mipcdn.com/static/v2/mip.js //-> MIP2.0 使用这个
 
 ## 五、增加定制化组件
 
-在页面中引入 mip-custom 标签，如下示例，需要填写 accid 和 title 参数，前者目前在小说环境下不做限制，可随意填写，title 一般为小说标题，此组件的具体说明可参考[文档](https://github.com/mipengine/mip2-extensions/blob/master/components/mip-custom/README.md)
+在页面中引入 mip-custom 标签，如下示例，需要填写 accid 和 title 参数，目前在小说不走分润账号，所以 accid 值为 16 个字母 f，即`ffffffffffffffff`，title 一般为小说标题，此组件的具体说明可参考[文档](https://github.com/mipengine/mip2-extensions/blob/master/components/mip-custom/README.md)
 ```html
 <mip-custom>
     <script type="application/json">
         {
-            "accid": "e2217bab684fbb898dccf04b",
+            "accid": "ffffffffffffffff",
             "title": "%E8%BF%99%E9%87%8C%E6%98%AF%E6%A0%87%E9%A2%98"
         }
     </script>
