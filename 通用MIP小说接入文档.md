@@ -10,9 +10,9 @@
 <script src="https://c.mipcdn.com/static/v2/mip-custom/mip-custom.js"></script>
 ```
 
-2. mip-custom 组件的用法示例如下，accid是固定的 16 个字母 `f`，title 字段一般是小说标题，然后这个标签一般是插入到小说阅读页的底部。另外 mip-mustache 只需引入即可，无需其他操作。
+2. mip-custom 组件的用法示例如下，这个标签上的 novel 属性是必须要加的，accid是固定的 16 个字母 `f`，title 字段一般是小说标题，然后这个标签一般是插入到小说阅读页的底部。另外 mip-mustache 只需引入即可，无需其他操作。
 ```html
-<mip-custom>
+<mip-custom novel>
     <script type="application/json">
         {
           "accid": "ffffffffffffffff",
